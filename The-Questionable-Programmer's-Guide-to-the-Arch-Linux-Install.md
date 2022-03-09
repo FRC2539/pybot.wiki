@@ -86,6 +86,7 @@ swapon /dev/swap_partition
 ## Setup and More Installation
 1. Run the following commands:
 ```diff
+pacman -Sy archlinux-keyring
 + pacstrap /mnt base linux linux-firmware sudo dhcpcd nano base-devel grub efibootmgr
 - pacstrap /mnt base linux linux-firmware sudo dhcpcd nano base-devel grub
 genfstab -U /mnt >> /mnt/etc/fstab
@@ -118,3 +119,30 @@ grub-mkconfig -o /boot/grub/grub.cfg
 1. Exit the chroot by running `exit`. 
 2. As stated, reboot the system by running `reboot now`. 
 3. **Unplug the USB Stick as soon as the computer finishes turning off!**
+
+# Additional Installation
+At this point, Arch Linux is techincally installed. To really make good use of it however, we do need a few things, such as a desktop environment however!
+
+## Add a User
+We are going to add our typical, non-root user.
+
+1. Enter the following commands:
+```
+useradd -m kryptoncougar
+passwd kryptoncougar
+```
+2. Enter the standard team password. 
+3. Run: `EDITOR=nano visudo` and scroll down to the section labeled `User privilege specification`. 
+4. Underneath `root`, type: `kryptoncougar ALL=(ALL) ALL`. 
+5. Save and exit the file. 
+
+## Desktop Environment Setup
+1. Run the following commands:
+```
+systemctl enable dhcpcd.service
+systemctl start dhcpcd.service
+pacman -S xorg plasma plasma-wayland-session kde-applications
+systemctl enable sddm.service
+systemctl enable NetworkManager.service
+```
+2. Reboot the system with: `reboot now`. 
