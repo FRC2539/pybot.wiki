@@ -49,26 +49,30 @@ You should now see an output of block devices. **Note that one of them is the in
 ```diff
 + cfdisk /dev/sda
 + Delete all partitions
-+ Make a new partition with a size of 1 GiB. This will be the efi_partition. Change its type to EFI.
-+ Make a new partition with a size of 1 GiB. This will be the swap_partition. Change its type to Linux swap / Solaris. 
-+ Make a new partition with the remainder of the device. This will be the root_partition. Change its type to Linux (it might already be set to it). 
++ Make a new primary partition with a size of 1 GiB. This will be the efi_partition. Change its type to EFI.
++ Make a new primary partition with a size of 1 GiB. This will be the swap_partition. Change its type to Linux swap / Solaris. 
++ Make a new primary partition with the remainder of the device. This will be the root_partition. Change its type to Linux (it might already be set to it). 
 ```
 
-More experienced installers may look here: 
+More experienced installers may look here:
+ 
 ![image](https://user-images.githubusercontent.com/33737039/157525476-246bb770-636a-454a-affa-d740757107d1.png)
 
 ```diff
 - cfidsk /dev/sda
 - Delete all partitions
-- Make a new partition with a size of 1 GiB. This will be the swap_partition. Change its type to Linux swap / Solaris. 
-- Make a new partition with the remainder of the device. This will be the root_partition. Change its type to Linux (it might already be set to it). Make this partition bootable as well!
+- Make a new primary partition with a size of 1 GiB. This will be the swap_partition. Change its type to Linux swap / Solaris. 
+- Make a new primary partition with the remainder of the device. This will be the root_partition. Change its type to Linux (it might already be set to it). Make this partition bootable as well!
 ```
 
 More experienced installers may look here:
+
 ![image](https://user-images.githubusercontent.com/33737039/157525707-66f423fb-ed3a-4ddc-aa57-d10060d81172.png)
 
+Exit `cfdisk` by clicking on `Write`, typing `yes`, and then clicking `Quit`. 
+
 ## Format the Partitions
-### Replace `root_partition` and `swap_partition` (and `efi_partition` if you have it) with their respective device IDs. For example, a BIOS system's `swap_partition` would most likely be `/dev/sdaX`, where `X` is `2`.
+### Replace `root_partition` and `swap_partition` (and `efi_partition` if you have it) with their respective device IDs. For example, a BIOS system's `swap_partition` would most likely be `/dev/sdaX`, where `X` is `1`.
 1. Run the following commands:
 ```diff
 mkfs.ext4 /dev/root_partition
