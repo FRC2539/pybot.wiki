@@ -214,9 +214,15 @@ Note that this process is very unique to your computer. I will do this process f
 3. I need the b43-firmware, which is on the AUR.
 4. I am going to run: `git clone https://aur.archlinux.org/b43-firmware.git`. 
 5. Once downloaded. I will enter the directory and make the package using `makepkg`. 
-6. Finally, I can install it with the package manager by running `pacman -U 
+6. Finally, I can install it with the package manager by running `sudo pacman -U b43-firmware-x.xx.xxx.xx-1-any.pkg.tar.zst`.
+7. Reboot the computer with `sudo reboot now`.
 
 ## Add Custom GRUB Image 
+1. Get the photo and put it in a good spot (format should be PNG or JPEG).
+2. Edit `/etc/default/grub` with nano and uncomment the `GRUB_BACKGROUND` line. 
+3. Set the value in the string equal to the path of the image. 
+4. Re-generate the config for the changes to take effect. To do this, run `sudo grub-mkconfig -o /boot/grub/grub.cfg`.
+5. Reboot the computer with `sudo reboot now`. 
 
 # Problems?
 
