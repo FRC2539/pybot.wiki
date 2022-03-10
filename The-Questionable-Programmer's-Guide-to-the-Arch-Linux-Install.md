@@ -141,8 +141,92 @@ passwd kryptoncougar
 ```
 systemctl enable dhcpcd.service
 systemctl start dhcpcd.service
+pacman -Sy archlinux-keyring
 pacman -S xorg plasma plasma-wayland-session kde-applications
 systemctl enable sddm.service
 systemctl enable NetworkManager.service
 ```
 2. Reboot the system with: `reboot now`. 
+
+# Customization and Application Installation
+Note that the majority of these steps may be skipped if you so choose. These are additional conveniences that many students deem standard on the team development computers.
+
+## Yakuake Setup
+1. Open the "System Settings" and search "autostart".
+2. Once found, click on the "+ Add" button at the bottom. 
+3. Select "+ Add Application".
+4. Search and select "yakuake". 
+5. Click "Ok".
+6. Close the settings. 
+7. Launch Yakuake. Upon first launch, it will prompt you with the key you'd like to use to drop it. Choose either F12 or the eject key on a Mac.
+8. Feel free to play around with colors in Yakuake's settings!
+
+## Install Git and Get the Code
+1. Run the following commands:
+```
+mkdir ~/code
+cd ~/code
+sudo pacman -S git python3 python-pip
+git clone https://github.com/FRC2539/pybot.git
+cd pybot
+pip3 install robotpy[all]
+```
+2. Checkout to the current branch using: `git checkout <branch_name>`
+3. Try running the code with `./robot.py sim`!
+
+## Install VSCode
+1. Launch Yakuake or another terminal. 
+2. Run the following commands:
+```
+git clone https://aur.archlinux.org/visual-studi-code-bin.git
+cd visual-studio-code-bin/
+makepkg
+sudo pacman -U visual-studio-code-bin-x.xx.x-x-x86_64.pkg.tar.zst
+```
+3. And that's it! VSCode should be in the Development group of applications.
+
+## Install Chromium
+1. Run the following command: `sudo pacman -S chromium`
+2. Chromium should now be installed. Check in the internet group of applications. 
+
+## Change Desktop Startup Screen
+1. Launch "System Settings".
+2. Click on "Startup and Shutdown".
+3. Select "Breeze", or some other display.
+4. Click Apply and enter the root password. 
+5. Close the settings. 
+6. Reboot the computer with `sudo reboot now`. 
+
+## Add Applications to the Desktop and Taskbar
+1. Being by removing everything from both the taskbar and the desktop. 
+2. Open the application menu and find Chromium. 
+3. Right-click on it and add it to the Desktop. 
+4. Right-click on it again and add it to favorites. 
+5. Right-click on it once more and add it to Task Manager. 
+6. Repeat this process for VSCode.
+7. Change the Desktop icon size to "Large" by right-clicking on the desktop and selecting the "Icons" option. 
+
+## WiFi Card Drivers
+Note that this process is very unique to your computer. I will do this process for the computer I am using.
+
+1. Run `lspci` and find your network controller. 
+2. Once found, search for that controller's Linux driver on the internet. 
+3. I need the b43-firmware, which is on the AUR.
+4. I am going to run: `git clone https://aur.archlinux.org/b43-firmware.git`. 
+5. Once downloaded. I will enter the directory and make the package using `makepkg`. 
+6. Finally, I can install it with the package manager by running `pacman -U 
+
+## Add Custom GRUB Image 
+
+# Problems?
+
+## My Display Manager Isn't Showing Any Users!
+1. Hit `Ctrl` + `Alt` + `F1` to enter a terminal when on the SDDM screen. 
+2. Enter: `systemctl enable sddm.service`
+4. Did you make the `kryptoncougar` user? Try creating it again. See the "AddUser" section. 
+5. Reboot with `reboot now`. 
+
+## `makepkg` Keeps Failing, and I Don't Know Why!
+1. Try installing the `base-devel` package. 
+2. Run: `sudo pacman -S base-devel`. 
+3. Try it again!
